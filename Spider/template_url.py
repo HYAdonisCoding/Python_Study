@@ -9,7 +9,35 @@ import urllib.request
 
 # 获取当前文件所在目录
 current_directory = os.path.dirname(os.path.abspath(__file__)) + '/'
+# hander方式的get请求
+def send_get_request_hander(url, headers):
+    # 创建 SSL 上下文
+    ssl_context = ssl.create_default_context()
 
+    # 使用 certifi 提供的证书
+    ssl_context.load_verify_locations(certifi.where())
+
+    try:
+        # 1.请求对象的定制
+        request = urllib.request.Request(url=url, headers=headers)
+        # 2.获取hander
+        hander = urllib.request.HTTPSHandler(context=ssl_context)
+        # 3.build_opner
+        opener = urllib.request.build_opener(hander)
+        # 4.open
+        response = opener.open(request)
+        
+        content = response.read().decode('utf-8')
+        # 3.数据下载到本地
+        # open默认gbk编码
+        # fp = open(current_directory+'douban1.json', 'w', encoding='utf-8')
+        # fp.write(content)
+        print(content)
+    except urllib.error.HTTPError as e:
+        print('系统正在升级...', e)
+    except urllib.error.URLError as e:
+        print('系统正在升级中...', e)
+        
 def send_get_request(url, headers):
     # 创建 SSL 上下文
     ssl_context = ssl.create_default_context()
