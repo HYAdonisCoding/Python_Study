@@ -17,6 +17,11 @@ LOG_LEVEL = 'DEBUG' #'WARNING' # DEBUG 'INFO'
 # 日志文件
 LOG_FILE = 'scrapy_xzqh.log'
 
+SELENIUM_DRIVER_NAME = 'chrome'  # 或者 'firefox'
+# SELENIUM_DRIVER_EXECUTABLE_PATH = '/Users/adam/Documents/Developer/environment/chromedriver-mac-x64_123/chromedriver'  # 替换为你的 ChromeDriver 路径
+SELENIUM_DRIVER_ARGUMENTS = ['--headless']  # 如果你希望以无头模式运行浏览器，可以添加其他参数
+
+
 # Crawl responsibly by identifying yourself (and your website) on the user-agent
 #USER_AGENT = "Scrapy_spider_practice (+http://www.yourdomain.com)"
 
@@ -35,16 +40,20 @@ DOWNLOAD_DELAY = 3
 #CONCURRENT_REQUESTS_PER_IP = 16
 
 # Disable cookies (enabled by default)
-#COOKIES_ENABLED = False
+# COOKIES_ENABLED = True
+# COOKIES_DEBUG = True  # Optional, to debug cookie handling
 
 # Disable Telnet Console (enabled by default)
 #TELNETCONSOLE_ENABLED = False
 
 # Override the default request headers:
-#DEFAULT_REQUEST_HEADERS = {
-#    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-#    "Accept-Language": "en",
-#}
+# DEFAULT_REQUEST_HEADERS = {
+#    'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+#    'Accept-Language': 'zh-CN,zh;q=0.9',
+#    'Referer':'https://www.zhipin.com/web/common/security-check.html?seed=6PGHtb1rEMdrYuI1KTB3pi3OP07kf2GP3xa4bEaUe6c%3D&name=11f5a2fc&ts=1719474715694&callbackUrl=https%3A%2F%2Fwww.zhipin.com%2Fweb%2Fgeek%2Fjob%3Fquery%3DJAVA%26city%3D101010100',
+#    'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Safari/605.1.15',
+#    'Cookie': '***REDACTED***',
+# }
 
 # Enable or disable spider middlewares
 # See https://docs.scrapy.org/en/latest/topics/spider-middleware.html
@@ -54,9 +63,10 @@ DOWNLOAD_DELAY = 3
 
 # Enable or disable downloader middlewares
 # See https://docs.scrapy.org/en/latest/topics/downloader-middleware.html
-#DOWNLOADER_MIDDLEWARES = {
-#    "Scrapy_spider_practice.middlewares.ScrapySpiderPracticeDownloaderMiddleware": 543,
-#}
+DOWNLOADER_MIDDLEWARES = {
+    'scrapy_selenium.SeleniumMiddleware': 800,
+   "Scrapy_spider_practice.middlewares.ScrapySpiderPracticeDownloaderMiddleware": 801,
+}
 
 # Enable or disable extensions
 # See https://docs.scrapy.org/en/latest/topics/extensions.html
