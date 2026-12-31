@@ -1,10 +1,7 @@
 name: Dependabot Auto Merge
-
 on:
-  pull_request_target:
-    types:
-      - opened
-      - synchronize
+  pull_request:
+    types: [opened, synchronize]
 
 permissions:
   pull-requests: write
@@ -12,15 +9,11 @@ permissions:
 
 jobs:
   auto-merge:
+    if: github.actor == 'dependabot[bot]'
     runs-on: ubuntu-latest
-
     steps:
-      - name: Wait for PR to stabilize
-        run: sleep 30
-
       - name: Enable auto-merge
-        uses: peter-evans/enable-pull-request-automerge@v3
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          pull-request-number: ${{ github.event.pull_request.number }}
-          merge-method: squash
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
